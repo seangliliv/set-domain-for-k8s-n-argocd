@@ -27,16 +27,12 @@ run: kubectl get ingress -n kubernetes-dashboard
 run: kubectl get pods -n argocd (for check it run or not)
 #### 1. start 
 ```
- 
+kubectl apply -f argocd-ingress.yml #for apply
+kubectl get certificate -n argocd # check certificate
+kubectl get ingress -n argocd
 ```
-run: kubectl apply -f argocd-ingress.yml ( for apply )
+ 
 
-check certificate  
-run: kubectl get certificate -n argocd
-
-run: kubectl get ingress -n argocd
-
-
-#### Generate token for access kubernetes dashboard
+#### 2. Generate token for access kubernetes dashboard
 -start generate token 
 run: kubectl -n kubernetes-dashboard create token admin-user --duration=24h
